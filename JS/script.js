@@ -95,14 +95,14 @@ function removeLightbox() {
 }
 
 // Media Tabs
-$('#tabs div:not(:first)').hide();
+$('#tabs > div:not(:first)').hide();
 
 $('#tab-nav li').click(function(event) {
   event.preventDefault();
-  $('#tabs div').hide();
+  $('#tabs > div').hide();  // Only hide the 2 tab panels
   $('#tab-nav .current').removeClass("current");
   $(this).addClass('current');
 
   var clicked = $(this).find('a:first').attr('href');
-  $('#tabs ' + clicked).fadeIn('fast');
+  $(clicked).fadeIn('fast');
 }).eq(0).addClass('current');
